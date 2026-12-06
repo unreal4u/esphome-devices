@@ -25,6 +25,8 @@ esp32:
   board: esp32-s3-devkitc-1
   framework:
     type: arduino
+    advanced:
+      flash_chip: generic
 
 psram:
   mode: octal
@@ -38,11 +40,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret otapwd_eink_display1
-    # One-off migration install: the running firmware still asks for the
-    # password. Drop both password and allow_plaintext_upload after this flash.
     encryption:
-      allow_plaintext_upload: true
 
 # Sets the time on the device based on the information coming from HA
 time:
@@ -1452,9 +1450,9 @@ spi:
   mosi_pin: GPIO9
 
 display:
-  - platform: waveshare_epaper
+  - platform: epaper_spi
     id: epaper
-    model: 7.50inv2p
+    model: waveshare-7.5in-v2
     cs_pin: GPIO44
     dc_pin: GPIO10
     reset_pin: GPIO38
