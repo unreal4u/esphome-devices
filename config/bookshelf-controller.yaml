@@ -159,6 +159,9 @@ sensor:
     update_interval: 150ms
     filters:
       - multiply: 100  # metres -> centimetres
+      # The light logic reads on_raw_value, so this only limits what reaches the
+      # log and HA; repeated "nan" readings with nobody in front are dropped too
+      - delta: 1.0
     on_raw_value:
       then:
         - lambda: |-
