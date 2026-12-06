@@ -39,6 +39,10 @@ api:
 ota:
   - platform: esphome
     password: !secret otapwd_eink_display1
+    # One-off migration install: the running firmware still asks for the
+    # password. Drop both password and allow_plaintext_upload after this flash.
+    encryption:
+      allow_plaintext_upload: true
 
 # Sets the time on the device based on the information coming from HA
 time:
