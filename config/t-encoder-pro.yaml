@@ -106,6 +106,8 @@ esp32:
   flash_size: 16MB
   framework:
     type: esp-idf
+    advanced:
+      flash_chip: winbond
 
 psram:
   mode: octal
@@ -1202,7 +1204,7 @@ lvgl:
                       id: minute_hand
                       width: 6
                       color: 0xFFFFFF
-                      r_mod: -30
+                      length: -30
               - range_from: 0
                 range_to: 12
                 angle_range: 360
@@ -1238,7 +1240,7 @@ lvgl:
                       id: hour_hand
                       width: 9
                       color: 0xFFFFFF
-                      r_mod: -80
+                      length: -80
               # 60s * 20 steps so the second hand moves every 50ms
               - range_from: 0
                 range_to: 1200
@@ -1249,7 +1251,7 @@ lvgl:
                       id: second_hand
                       width: 2
                       color: 0xE53935
-                      r_mod: -10
+                      length: -10
     - id: device_page
       bg_color: 0x000000
       on_swipe_left:
