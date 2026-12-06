@@ -485,8 +485,7 @@ script:
           text:
             time_format: "\U000F00ED %d-%m-%y"
             time: local_time
-      # Invert the cell of the current weekday. Like the rest of this panel the
-      # colours are swapped: 0x000000 is blank paper, 0xFFFFFF is ink.
+      # Invert the cell of the current weekday.
       - lambda: |-
           lv_obj_t *day_cells[7] = {
             id(day_mon), id(day_tue), id(day_wed), id(day_thu), id(day_fri), id(day_sat), id(day_sun),
@@ -495,8 +494,8 @@ script:
           if (!now_time.is_valid()) {
             return;
           }
-          lv_color_t paper = lv_color_hex(0x000000);
-          lv_color_t ink = lv_color_hex(0xFFFFFF);
+          lv_color_t paper = lv_color_hex(0xFFFFFF);
+          lv_color_t ink = lv_color_hex(0x000000);
           // ESPTime counts day_of_week from 1 = Sunday, the strip starts on Monday
           int active_cell = (now_time.day_of_week + 5) % 7;
           for (int cell = 0; cell < 7; cell++) {
@@ -573,8 +572,8 @@ script:
           // Permanent state lives in the right-hand strip as an icon over its
           // value. Tariff and lights are always there; everything else that
           // needs a caption lives in the worded feed on the left.
-          lv_color_t paper = lv_color_hex(0x000000);
-          lv_color_t ink = lv_color_hex(0xFFFFFF);
+          lv_color_t paper = lv_color_hex(0xFFFFFF);
+          lv_color_t ink = lv_color_hex(0x000000);
 
           bool low_tariff = id(active_tariff_sensor).state == "Low";
           // Low tariff is quiet: pylon plus the word. Normal tariff is the
@@ -744,8 +743,8 @@ script:
           constexpr int kRailDotCentre = 13;     // row top to the middle of the dot
           constexpr int kCalendarHeight = 464;   // cal_events height
           constexpr int kMaxEventsBeforeDayAfterTomorrow = 5;
-          lv_color_t paper = lv_color_hex(0x000000);
-          lv_color_t ink = lv_color_hex(0xFFFFFF);
+          lv_color_t paper = lv_color_hex(0xFFFFFF);
+          lv_color_t ink = lv_color_hex(0x000000);
           lv_obj_t *slots[kSlots] = {
             id(cal_slot_1), id(cal_slot_2), id(cal_slot_3),
             id(cal_slot_4), id(cal_slot_5), id(cal_slot_6), id(cal_slot_7),
@@ -1436,13 +1435,11 @@ font:
       #"\U000F059E", # mdi-weather-windy-variant
     ]
 
-# This panel treats pure black as "no ink" and anything else as "ink", so the
-# values below are deliberately swapped relative to their names.
 color:
   - id: paper_white
-    hex: "000000"
-  - id: paper_black
     hex: "FFFFFF"
+  - id: paper_black
+    hex: "000000"
 
 # define SPI interface
 spi:
