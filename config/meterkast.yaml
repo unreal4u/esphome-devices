@@ -22,7 +22,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret otapwd_meterkast-esp32-s3
+    encryption:
 
 # Enable logging
 logger:
