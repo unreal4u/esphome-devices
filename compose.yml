@@ -7,6 +7,7 @@ services:
     volumes:
       - ./config/:/config
   presence-zones:
+    pull_policy: build
     ports:
       - "42069:42069"
       - "38080:38080"
