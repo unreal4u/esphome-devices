@@ -372,7 +372,7 @@ light:
     chipset: ws2812
     pin: GPIO32
     num_leds: 30
-    rgb_order: GRB
+    channel_colors: GRB
     name: "led_matrix"
     id: led_matrix_light
     internal: False
