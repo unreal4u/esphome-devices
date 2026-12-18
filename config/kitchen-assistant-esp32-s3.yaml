@@ -99,6 +99,7 @@ binary_sensor:
       number: 12
       mode: INPUT_PULLUP
       inverted: False
+    use_interrupt: false
     name: Left cabinet door
     device_class: door
     filters:
@@ -119,6 +120,7 @@ binary_sensor:
       number: 11
       mode: INPUT_PULLUP
       inverted: False
+    use_interrupt: false
     name: Door
     device_class: door
 
