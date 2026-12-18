@@ -106,7 +106,9 @@ binary_sensor:
       - delayed_off: 250ms
     on_press:
       then:
-        - light.turn_on: LIGHT_CH3
+        - light.turn_on:
+            id: LIGHT_CH3
+            transition_length: 0.5s
     on_release:
       then:
         - light.turn_off: LIGHT_CH3
