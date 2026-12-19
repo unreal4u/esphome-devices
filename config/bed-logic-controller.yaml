@@ -30,7 +30,6 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret otapwd_bed_logic_controller
     encryption:
 
 sensor:
