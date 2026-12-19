@@ -49,11 +49,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret bookshelf_controller__otapwd_bookshelf-esp32-s3
-    # One-off migration install: the running firmware still asks for the
-    # password. Drop both password and allow_plaintext_upload after this flash.
     encryption:
-      allow_plaintext_upload: true
 
 # Enable logging
 logger:
