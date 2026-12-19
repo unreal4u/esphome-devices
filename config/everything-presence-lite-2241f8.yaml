@@ -13,7 +13,6 @@ api:
   encryption:
     key: !secret apikey_eplite
 ota:
-  - id: ota_esphome
-    platform: esphome
+  - id: !extend ota_esphome
     encryption:
       allow_plaintext_upload: true
