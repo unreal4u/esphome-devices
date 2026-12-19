@@ -106,10 +106,10 @@ binary_sensor:
       - delayed_off: 250ms
     on_press:
       then:
-        - light.turn_on: LIGHT_CH3
+        - light.turn_on: LIGHT_CH4
     on_release:
       then:
-        - light.turn_off: LIGHT_CH3
+        - light.turn_off: LIGHT_CH4
 
   - platform: gpio
     disabled_by_default: True
@@ -140,7 +140,7 @@ light:
   - platform: monochromatic
     id: LIGHT_CH3
     icon: "mdi:led-strip-variant"
-    name: "Left cabinet light"
+    name: "Kitchen task light"
     output: LED_CH3
     default_transition_length: 0.3s
     flash_transition_length: 2.3s
@@ -148,9 +148,9 @@ light:
   - platform: monochromatic
     id: LIGHT_CH4
     icon: "mdi:led-strip-variant"
-    name: "Right cabinet light"
+    name: "Left cabinet light"
     output: LED_CH4
-    default_transition_length: 10s
+    default_transition_length: 0.3s
     flash_transition_length: 2.3s
 
 output:
