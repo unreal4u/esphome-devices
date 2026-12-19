@@ -29,9 +29,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret otapwd_binary_clock
     encryption:
-      allow_plaintext_upload: true
 
 ##########################################################
 ################ Beginning of application ################
