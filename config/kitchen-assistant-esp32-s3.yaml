@@ -27,31 +27,12 @@ ota:
   - platform: esphome
     password: !secret otapwd_kitchen-assistant-esp32-s3
 
-globals:
-  - id: is_night_mode
-    type: bool
-    restore_value: yes
-    initial_value: 'false'
-
-switch:
-  # Exposes a switch in HA that enables or disabled night mode
-  - platform: template
-    name: "Night mode"
-    id: night_mode_enabled
-    optimistic: true
-    lambda: |-
-      return id(is_night_mode);
-    turn_on_action:
-      - lambda: |-
-          id(is_night_mode) = true;
-          // TODO: Turn on the ambient lights at 20%
-          //id(LIGHT_CH4).set_transition_length('2s');
-    turn_off_action:
-      - lambda: |-
-          id(is_night_mode) = false;
-          //id(LIGHT_CH4).set_transition_length('10s');
-
 binary_sensor:
+  - platform: homeassistant
+    id: is_night_mode
+    entity_id: input_boolean.night_mode
+    internal: true
+
   # Reports when the switch changes state.
   - platform: gpio
     pin:
@@ -66,7 +47,7 @@ binary_sensor:
     on_press:
       then:
         - lambda: |-
-            if (id(is_night_mode)) {
+            if (id(is_night_mode).state) {
                 id(LIGHT_CH1).turn_on().set_brightness(0.45).perform();
             } else {
                 id(LIGHT_CH1).turn_on().set_brightness(1.0).perform();
