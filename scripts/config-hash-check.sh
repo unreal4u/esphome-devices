@@ -7,6 +7,7 @@ set -euo pipefail
 if [[ $# -lt 3 ]]; then
 	echo "Usage: $0 <device-config.yaml> <esphome-version> <commit>..." >&2
 	echo "Example: $0 binary-clock.yaml 2026.8.0 418a8ea 3266b8e" >&2
+	echo "Set SECRETS_FILE to build with another secrets.yaml than config/secrets.yaml" >&2
 	exit 1
 fi
 
@@ -18,6 +19,7 @@ REPO_DIR="$(git rev-parse --show-toplevel)"
 readonly REPO_DIR
 readonly WORK_DIR="${HOME}/esphome-config-hash-check"
 readonly LOG_DIR="${WORK_DIR}/logs"
+readonly SECRETS_FILE="${SECRETS_FILE:-${REPO_DIR}/config/secrets.yaml}"
 
 remove_secret_copies() {
 	find "${WORK_DIR}" -name secrets.yaml -delete 2>/dev/null || true
@@ -43,7 +45,7 @@ build_commit() {
 	mkdir -p "${snapshot}" "${LOG_DIR}"
 	git -C "${REPO_DIR}" archive "${commit}" | tar -x -C "${snapshot}"
 	config_dir="$(config_dir_in_snapshot "${snapshot}")"
-	cp "${REPO_DIR}/config/secrets.yaml" "${config_dir}/"
+	cp "${SECRETS_FILE}" "${config_dir}/secrets.yaml"
 
 	echo "=== ${commit}: building, full log in ${log}"
 	if docker run --rm -v "${config_dir}:/config" "esphome/esphome:${ESPHOME_VERSION}" \

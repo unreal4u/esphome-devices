@@ -21,9 +21,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret otapwd_kantoor_logic_controller
     encryption:
-      allow_plaintext_upload: true
 
 sensor:
   - platform: ultrasonic
