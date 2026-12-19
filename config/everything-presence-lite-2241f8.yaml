@@ -3,7 +3,7 @@ substitutions:
   friendly_name: EPL1
   device_friendly_name: ${friendly_name}
 packages:
-  EverythingSmartTechnology.Everything_Presence_Lite: github://everythingsmarthome/everything-presence-lite/everything-presence-lite-ha-no-ble.yaml@main
+  EverythingSmartTechnology.Everything_Presence_Lite: github://everythingsmarthome/everything-presence-lite/everything-presence-lite-ha-no-ble.yaml@ed97465708e3f2454a559410c5afb04d0d6fa854
   wifi_network: !include network/wifi.yaml
 esphome:
   name: ${name}
@@ -12,3 +12,8 @@ esphome:
 api:
   encryption:
     key: !secret apikey_eplite
+ota:
+  - id: ota_esphome
+    platform: esphome
+    encryption:
+      allow_plaintext_upload: true
