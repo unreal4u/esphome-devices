@@ -96,7 +96,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: 12
+      number: 11
       mode: INPUT_PULLUP
       inverted: False
     name: Left cabinet door
@@ -114,7 +114,7 @@ binary_sensor:
   - platform: gpio
     disabled_by_default: True
     pin:
-      number: 11
+      number: 12
       mode: INPUT_PULLUP
       inverted: False
     name: Door
