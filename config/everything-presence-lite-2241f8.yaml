@@ -15,4 +15,3 @@ api:
 ota:
   - id: !extend ota_esphome
     encryption:
-      allow_plaintext_upload: true
