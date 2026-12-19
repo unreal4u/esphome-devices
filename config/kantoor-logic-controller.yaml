@@ -12,7 +12,7 @@ packages:
   networking: !include network/ethernet.yaml
 
 # Enable logging
-#logger:
+logger:
 
 # Enable Home Assistant API
 api:
