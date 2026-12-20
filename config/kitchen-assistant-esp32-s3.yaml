@@ -25,9 +25,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret otapwd_kitchen-assistant-esp32-s3
     encryption:
-      allow_plaintext_upload: true
 
 binary_sensor:
   - platform: homeassistant
