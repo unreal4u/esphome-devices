@@ -1,13 +1,20 @@
 substitutions:
   name: p1-meter-dongle
 packages:
-  smartstuff.eth_dongle_pro: github://mhendriks/esphome-p1/p1ep.yaml@main
+  # Fork until mhendriks/esphome-p1#22 is merged; pinned so every build is reproducible.
+  smartstuff.eth_dongle_pro: github://unreal4u/esphome-p1/p1ep.yaml@d908300bf37aaa2e3ad681a569d6edb64008d254
 esphome:
   name: ${name}
   name_add_mac_suffix: False
 api:
   encryption:
     key: !secret apikey_p1-meter-dongle
+
+# Dict form on purpose: the package defines ota as a single dict, so this merges into it instead of adding a second OTA platform.
+ota:
+  platform: esphome
+  encryption:
+    allow_plaintext_upload: true
 
 #logger:
 #  level: VERBOSE
@@ -21,6 +28,20 @@ text_sensor:
   # Exposes the version of the firmware to HA
   - platform: version
     name: version
+
+  # The package exposes the raw DSMR indicator; the TRMNL and the HA dashboard expect these labels.
+  - platform: template
+    name: "Current Tariff (parsed)"
+    icon: "mdi:transmission-tower"
+    lambda: |-
+      const std::string &raw = id(electricity_tariff).state;
+      if (raw == "0001") {
+        return {"Low"};
+      }
+      if (raw == "0002") {
+        return {"Normal"};
+      }
+      return {"Unknown"};
 
 sensor:
   # Exposes the uptime in seconds to HA
