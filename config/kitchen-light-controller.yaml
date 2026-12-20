@@ -22,6 +22,8 @@ esp32:
 logger:
   #level: VERY_VERBOSE
   level: WARN
+  # GPIO3 (UART0 RX) drives power_supply_led1, so keep the UART off it; logs still stream over the API.
+  baud_rate: 0
 
 # Enable Home Assistant API
 api:
