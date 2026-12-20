@@ -32,8 +32,14 @@ text_sensor:
   - platform: template
     name: "Current Tariff (parsed)"
     icon: "mdi:transmission-tower"
+    # The meter sends a telegram every 10s; the 60s template default leaves the label a minute behind.
+    update_interval: 10s
     lambda: |-
       const std::string &raw = id(electricity_tariff).state;
+      // No telegram yet after boot; publishing "Unknown" would flash the expensive-hours marker on the TRMNL.
+      if (raw.empty()) {
+        return {};
+      }
       if (raw == "0001") {
         return {"Low"};
       }
@@ -41,6 +47,14 @@ text_sensor:
         return {"Normal"};
       }
       return {"Unknown"};
+    filters:
+      - lambda: |-
+          static std::string last_value;
+          if (x == last_value) {
+            return {};
+          }
+          last_value = x;
+          return x;
 
 sensor:
   # Exposes the uptime in seconds to HA
