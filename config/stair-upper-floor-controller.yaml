@@ -25,9 +25,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret otapwd_stair-controller
     encryption:
-      allow_plaintext_upload: true
 
 binary_sensor:
   # Reports when the switch changes state.
