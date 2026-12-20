@@ -14,7 +14,6 @@ api:
 ota:
   platform: esphome
   encryption:
-    allow_plaintext_upload: true
 
 #logger:
 #  level: VERBOSE
