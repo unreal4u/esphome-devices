@@ -10,7 +10,7 @@ substitutions:
 
 packages:
   basics: !include .basics.yaml
-  ld2450: !include sensors/ld2450.yaml
+  ld2450: !include sensors/ld2450-legacy.yaml
   dallas: !include sensors/dallas.yaml
 
 esp32:
@@ -26,6 +26,8 @@ api:
 ota:
   - platform: esphome
     password: !secret otapwd_stair-controller
+    encryption:
+      allow_plaintext_upload: true
 
 binary_sensor:
   # Reports when the switch changes state.
@@ -34,7 +36,7 @@ binary_sensor:
       number: 14
       mode: INPUT_PULLUP
       inverted: False
-    name: Slaapkamer door
+    name: Alma Slaapkamer door
     device_class: door
     filters:
       - delayed_on: 50ms
