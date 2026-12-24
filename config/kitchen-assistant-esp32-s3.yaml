@@ -27,17 +27,6 @@ ota:
   - platform: esphome
     encryption:
 
-wifi:
-  # Overrides the shared NONE: ESP-IDF requires modem sleep when WiFi and Bluetooth share the radio
-  power_save_mode: LIGHT
-
-esp32_ble_tracker:
-  scan_parameters:
-    active: false
-
-bluetooth_proxy:
-  active: false
-
 binary_sensor:
   - platform: homeassistant
     id: is_night_mode

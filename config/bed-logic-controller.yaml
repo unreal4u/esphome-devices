@@ -32,16 +32,6 @@ ota:
   - platform: esphome
     encryption:
 
-esp32_ble_tracker:
-  scan_parameters:
-    # Continuous scanning is only safe because this device is wired: on WiFi it would starve the shared radio
-    interval: 1100ms
-    window: 1100ms
-    active: false
-
-bluetooth_proxy:
-  active: false
-
 sensor:
   - platform: dht
     pin: GPIO15
