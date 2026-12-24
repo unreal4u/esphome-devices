@@ -8,7 +8,7 @@ esp32:
   board: esp32dev
   variant: esp32
   framework:
-    type: arduino
+    type: esp-idf
 
 ethernet:
   type: LAN8720
@@ -31,6 +31,16 @@ api:
 ota:
   - platform: esphome
     encryption:
+
+esp32_ble_tracker:
+  scan_parameters:
+    # Continuous scanning is only safe because this device is wired: on WiFi it would starve the shared radio
+    interval: 1100ms
+    window: 1100ms
+    active: false
+
+bluetooth_proxy:
+  active: false
 
 sensor:
   - platform: dht
