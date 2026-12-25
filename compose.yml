@@ -1,11 +1,14 @@
 services:
   esphome:
     container_name: esphome
-    image: esphome/esphome:2026.12.1
+    image: esphome/esphome:2026.12.2
     restart: unless-stopped
     network_mode: "host"
     volumes:
       - ./config/:/config
+    environment:
+      - ESPHOME_USERNAME=${ESPHOME_USERNAME:?set it in .env}
+      - ESPHOME_PASSWORD=${ESPHOME_PASSWORD:?set it in .env}
   presence-zones:
     pull_policy: build
     ports:
