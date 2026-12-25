@@ -13,7 +13,7 @@ packages:
 esp32:
   board: nodemcu-32s
   framework:
-    type: arduino
+    type: esp-idf
     advanced:
       # This board reports rev 3.1, so the workaround code ESP-IDF carries for
       # the older silicon bugs can be left out of the build. Note this is a
@@ -210,19 +210,29 @@ sensor:
     pin: GPIO33
     name: "Brightness"
     update_interval: 15s
-    device_class: illuminance
-    unit_of_measurement: v
+    attenuation: 12db
+    # Clears the ADC default of "voltage", which HA rejects in combination with %
+    device_class: ""
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
     filters:
+      # The LDR module is inverted: the darker it gets, the higher the voltage
+      - calibrate_linear:
+          - 0.0 -> 100.0
+          - 3.3 -> 0.0
+      - clamp:
+          min_value: 0
+          max_value: 100
       - lambda: |-
           if (id(tv_downstairs_on) == false) {
-            if (x >= 1.0) {
-              id(clock_brightness) = 90;
-            } else if (x <= 0.7) {
+            if (x >= 79) {
               id(clock_brightness) = 0;
+            } else if (x <= 70) {
+              id(clock_brightness) = 90;
             } else {
-              id(clock_brightness) = (1 - x) * 300;
+              id(clock_brightness) = (79 - x) * 10;
             }
-            // ESP_LOGD("clock_brightness", "Setting clock brightness to %d, multiplier is %.04f", id(clock_brightness), x);
+            // ESP_LOGD("clock_brightness", "Setting clock brightness to %d, light level is %.0f%%", id(clock_brightness), x);
           }
           return x;
 
