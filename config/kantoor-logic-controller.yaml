@@ -34,8 +34,19 @@ sensor:
     pin: GPIO32
     name: "Office Brightness"
     update_interval: 31s
-    device_class: illuminance
-    unit_of_measurement: v
+    attenuation: 12db
+    # Clears the ADC default of "voltage", which HA rejects in combination with %
+    device_class: ""
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    filters:
+      # The LDR module is inverted: the darker it gets, the higher the voltage
+      - calibrate_linear:
+          - 0.0 -> 100.0
+          - 3.3 -> 0.0
+      - clamp:
+          min_value: 0
+          max_value: 100
 
 #binary_sensor:
 #  - platform: gpio
