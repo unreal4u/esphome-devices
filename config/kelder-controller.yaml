@@ -526,57 +526,6 @@ sensor:
             }
             id(mq9_baseline) = 0.996f * id(mq9_baseline) + 0.004f * x;
 
-  # TEMPORARY: finds the pin the MQ-9 is really soldered to
-  - platform: adc
-    pin: GPIO33
-    name: "Pin test GPIO33"
-    entity_category: diagnostic
-    accuracy_decimals: 3
-    attenuation: 12db
-    samples: 16
-    sampling_mode: avg
-    update_interval: 2s
-
-  - platform: adc
-    pin: GPIO34
-    name: "Pin test GPIO34"
-    entity_category: diagnostic
-    accuracy_decimals: 3
-    attenuation: 12db
-    samples: 16
-    sampling_mode: avg
-    update_interval: 2s
-
-  - platform: adc
-    pin: GPIO35
-    name: "Pin test GPIO35"
-    entity_category: diagnostic
-    accuracy_decimals: 3
-    attenuation: 12db
-    samples: 16
-    sampling_mode: avg
-    update_interval: 2s
-
-  - platform: adc
-    pin: GPIO36
-    name: "Pin test GPIO36"
-    entity_category: diagnostic
-    accuracy_decimals: 3
-    attenuation: 12db
-    samples: 16
-    sampling_mode: avg
-    update_interval: 2s
-
-  - platform: adc
-    pin: GPIO39
-    name: "Pin test GPIO39"
-    entity_category: diagnostic
-    accuracy_decimals: 3
-    attenuation: 12db
-    samples: 16
-    sampling_mode: avg
-    update_interval: 2s
-
   - platform: template
     name: "Gas sensor baseline"
     id: mq9_baseline_sensor
