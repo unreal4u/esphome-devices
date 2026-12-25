@@ -24,7 +24,7 @@ esphome:
 esp32:
   board: esp32-s3-devkitc-1
   framework:
-    type: arduino
+    type: esp-idf
     advanced:
       flash_chip: generic
 
@@ -96,9 +96,18 @@ text_sensor:
         - script.execute: request_dashboard_update
 
   - platform: homeassistant
-    entity_id: binary_sensor.door_sensor_1_contact
+    entity_id: binary_sensor.wasruimte_garden_door_window
     name: "Back door opened"
     id: back_door_open
+    filters: *only_on_change
+    on_value:
+      then:
+        - script.execute: request_dashboard_update
+
+  - platform: homeassistant
+    entity_id: binary_sensor.woonkamer_main_door_window
+    name: "Front door opened"
+    id: front_door_open
     filters: *only_on_change
     on_value:
       then:
@@ -642,6 +651,9 @@ script:
           std::string informational[8];
           int informational_count = 0;
 
+          if (id(front_door_open).state == "on") {
+            informational[informational_count++] = "\U000F081B Front door open";
+          }
           if (id(back_door_open).state == "on") {
             informational[informational_count++] = "\U000F081B Back door open";
           }
