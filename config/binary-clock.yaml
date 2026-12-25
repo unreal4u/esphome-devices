@@ -123,6 +123,12 @@ globals:
     restore_value: no
     initial_value: 'false'
 
+  # Seconds until the OLED goes dark. Starts counting once the PIR sensor clears, which is also when the LEDs turn off
+  - id: oled_idle_timer
+    type: int
+    restore_value: no
+    initial_value: '300'
+
 # Since we have a menu timer, this interval runs in an eternal loop every second and executes stuff if we are navigating through the menu
 interval:
   - interval: 1sec
@@ -153,6 +159,12 @@ interval:
             if (id(menu_timer) == 0) {
               id(menu_selected_page) = 0;
             }
+          }
+
+          if (id(pir_motion_sensor).state) {
+            id(oled_idle_timer) = 300;
+          } else if (id(oled_idle_timer) > 0) {
+            id(oled_idle_timer)--;
           }
       - script.execute: refresh_oled
 
@@ -602,6 +614,8 @@ lvgl:
     - component.update: oled_display
   pages:
     - id: clock_page
+      # Shifting clock_body past the edge would otherwise make a scrollbar appear
+      scrollable: false
       bg_color: oled_off
       bg_opa: COVER
       widgets:
@@ -631,7 +645,7 @@ lvgl:
                   y: 0
                   text_font: font_time
                   text_color: oled_on
-                  text: "."
+                  text: ":"
               - label:
                   id: lbl_oled_minute
                   x: 65
@@ -734,11 +748,16 @@ script:
           // Blinks once a second, as the old hand-drawn separator did.
           const auto now = id(local_time).now();
           lv_label_set_text(id(lbl_oled_blink),
-                            (now.is_valid() && now.second % 2 == 1) ? "." : " ");
+                            (now.is_valid() && now.second % 2 == 1) ? ":" : " ");
 
-          // The "OLED screen enabled" switch only ever blanked the clock and
-          // left the menu reachable, so keep it that way.
-          if (id(oled_screen_enabled_flag)) {
+          // Spreads OLED burn-in: a new position every 3 minutes, 20 in total.
+          // The ranges are the most the text can move without being cut off.
+          const int shift_step = now.minute / 3;
+          lv_obj_set_pos(id(clock_body), (shift_step % 5) * 2, -1 - (shift_step % 4) * 3);
+
+          // The "OLED screen enabled" switch and the idle timer only blank the
+          // clock, so the menu stays reachable.
+          if (id(oled_screen_enabled_flag) && id(oled_idle_timer) > 0) {
             lv_obj_remove_flag(id(clock_body), LV_OBJ_FLAG_HIDDEN);
           } else {
             lv_obj_add_flag(id(clock_body), LV_OBJ_FLAG_HIDDEN);
