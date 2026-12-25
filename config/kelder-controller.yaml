@@ -9,7 +9,7 @@ packages:
 esp32:
   board: nodemcu-32s
   framework:
-    type: arduino
+    type: esp-idf
 
 # Enable Home Assistant API
 api:
