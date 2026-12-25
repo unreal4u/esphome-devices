@@ -316,6 +316,7 @@ switch:
     name: "Clock display enabled"
     id: frontend_clock_enabled
     optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
     lambda: |-
       return id(clock_enabled_flag);
     turn_on_action:
@@ -335,6 +336,7 @@ switch:
     name: "OLED screen enabled"
     id: oled_screen_enabled
     optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
     lambda: |-
       return id(oled_screen_enabled_flag);
     turn_on_action:
