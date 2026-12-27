@@ -457,132 +457,64 @@ light:
             }
 
       - addressable_lambda:
-          # TODO Dirty code, needs a cleanup
           name: "Difficult Binary clock"
-          update_interval: 1s
+          update_interval: 100ms
           lambda: |-
-            auto time = id(local_time).now();
+            const auto time = id(local_time).now();
             if (!time.is_valid()) {
-                return;
+              return;
             }
 
             it.all() = Color(0, 0, 0);
 
-            // Initialize colors always with full brightness
-            Color purple = Color(0xFF00FF);
-            Color white  = Color(0xFFFFFF);
-            //Color warm_white = Color(0xFDF4DC);
-            Color warm_white = Color(0xD5CA97); // Looks great with -100 color
-            Color experiment = Color(0xD7974F);
+            const Color hour_minute_color = Color(0xD7974F) - id(clock_brightness);
+            // Seconds are always a bit less bright than minutes and hours
+            const Color second_color = Color(0xFF00FF) - 25 - id(clock_brightness);
 
-            int time_parts[3] = {
-                time.hour,
-                time.minute,
-                time.second,
-            };
+            const int time_parts[3] = {time.hour, time.minute, time.second};
+            const Color colors[3] = {hour_minute_color, hour_minute_color, second_color};
 
-            for (int i = 2; i >= 0; i--) {
-                Color chosen_color = experiment;
-                int tmp = 0;
-
-                if (i == 2) {
-                    // Seconds are always a bit less bright than minutes and hours
-                    chosen_color = purple - 25;
-                    // Somehow if I use i to retrieve the seconds, it goes totally haywire. If I use a numeric constant, it accepts it?
-                    tmp = time_parts[2];
-                    //ESP_LOGD("difficult", "Tmp: %d ; Index: %d ; Calculated: %d ; i minus 1: %d", tmp, i, time_parts[i], time_parts[i - 1]);
-                } else {
-                    tmp = time_parts[i];
+            for (int part = 0; part < 3; part++) {
+              // An empty row separates hours, minutes and seconds
+              const int first_led = part * 12;
+              for (int bit = 0; bit < 6; bit++) {
+                if (time_parts[part] & (1 << bit)) {
+                  it[first_led + bit] = colors[part];
                 }
-
-                chosen_color -= id(clock_brightness);
-
-                //ESP_LOGD("difficult", "Tmp: %d ; Index: %d ; Calculated: %d ; i minus 1: %d", tmp, i, TIME_PARTS[i], TIME_PARTS[i - 1]);
-                if (tmp >= 32 && tmp % 32 < 32) {
-                    it[(i * 12) + 5] = chosen_color;
-                    tmp += 0 - 32;
-                }
-                if (tmp >= 16 && tmp % 16 < 16) {
-                    it[(i * 12) + 4] = chosen_color;
-                    tmp += 0 - 16;
-                }
-                if (tmp >= 8 && tmp % 8 < 8) {
-                    it[(i * 12) + 3] = chosen_color;
-                    tmp += 0 - 8;
-                }
-                if (tmp >= 4 && tmp % 4 < 4) {
-                    it[(i * 12) + 2] = chosen_color;
-                    tmp += 0 - 4;
-                }
-                if (tmp >= 2 && tmp % 2 < 2) {
-                    it[(i * 12) + 1] = chosen_color;
-                    tmp += 0 - 2;
-                }
-                if (tmp >= 1 && tmp % 1 < 1) {
-                    it[(i * 12) + 0] = chosen_color;
-                }
+              }
             }
 
       - addressable_lambda:
-          # TODO Dirty code, needs a cleanup
           name: "Time percentage"
-          update_interval: 1s
+          update_interval: 100ms
           lambda: |-
-            int night_compensation = 50;
-
-            auto time = id(local_time).now();
+            const auto time = id(local_time).now();
             if (!time.is_valid()) {
-                return;
+              return;
             }
 
             it.all() = Color(0, 0, 0);
 
-            // Initialize colors always with full brightness
-            Color purple = Color(0xFF00FF);
-            Color white  = Color(0xFFFFFF);
-            //Color warm_white = Color(0xFDF4DC);
-            Color warm_white = Color(0xD5CA97); // Looks great with -100 color
-            Color experiment = Color(0xD7974F);
+            const int night_compensation = 50;
+            const Color hour_minute_color = Color(0xD7974F) - night_compensation;
+            const Color second_color = Color(0xFF00FF) - night_compensation;
 
-            int i = 0;
+            auto draw_bar = [&it](int first_led, int value, int units_per_led, Color color) {
+              const int full_leds = value / units_per_led;
+              for (int i = 0; i < full_leds; i++) {
+                it[first_led + i] = color;
+              }
 
-            int hour_leds = (int) floor(time.hour / 4);
-            int minute_leds = (int) floor(time.minute / 5);
-            int second_leds = (int) floor(time.second / 5);
+              // The LED that is still filling up gets brighter with every unit
+              const int remainder = value % units_per_led;
+              if (remainder > 0) {
+                it[first_led + full_leds] = color - (150 - 150 * remainder / units_per_led);
+              }
+            };
 
-            int max_brightness = 150;
-
-            //ESP_LOGD("percentage", "Plotting hour %d, minute %d, second %d as %d, %d and %d", time.hour, time.minute, time.second, hour_leds, minute_leds, second_leds);
-
-            for (i = 0; i < hour_leds; i++) {
-                it[i] = experiment - night_compensation;
-            }
-            int rest_hours = time.hour % 4;
-            if (rest_hours > 0) {
-                int percentage = rest_hours * 25;
-                int absolute_brightness = (int) floor(150 - (150 * percentage / 100));
-                it[i] = experiment - night_compensation - absolute_brightness;
-            }
-
-            for (i = 0; i < minute_leds; i++) {
-                it[6 + i] = experiment - night_compensation;
-            }
-            int rest_minutes = time.minute % 5;
-            if (rest_minutes > 0) {
-                int percentage = rest_minutes * 20;
-                int absolute_brightness = (int) floor(150 - (150 * percentage / 100));
-                it[6 + i] = experiment - night_compensation - absolute_brightness;
-            }
-
-            for (i = 0; i < second_leds; i++) {
-                it[18 + i] = purple - night_compensation;
-            }
-            int rest_seconds = time.second % 5;
-            if (rest_seconds > 0) {
-                int percentage = rest_seconds * 20;
-                int absolute_brightness = (int) floor(150 - (150 * percentage / 100));
-                it[18 + i] = purple - night_compensation - absolute_brightness;
-            }
+            draw_bar(0, time.hour, 4, hour_minute_color);
+            draw_bar(6, time.minute, 5, hour_minute_color);
+            draw_bar(18, time.second, 5, second_color);
 
 # Mono OLED panels light up every pixel that is not pure black, so the whole
 # palette is just "off" and "on".
