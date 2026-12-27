@@ -10,6 +10,7 @@ esp32:
 
 packages:
   networking: !include network/ethernet.yaml
+  basic_sensors: !include sensors/basics.yaml
 
 # Enable logging
 logger:

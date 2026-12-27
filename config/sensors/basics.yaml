@@ -12,8 +12,3 @@ sensor:
   - platform: uptime
     name: "Uptime"
     update_interval: 60s
-
-  # Exposes wifi signal strength sensor to HA
-  - platform: wifi_signal
-    name: "WiFi signal"
-    update_interval: 30s

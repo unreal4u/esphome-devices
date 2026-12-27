@@ -10,6 +10,9 @@ esp32:
   framework:
     type: esp-idf
 
+packages:
+  basic_sensors: !include sensors/basics.yaml
+
 ethernet:
   type: LAN8720
   mdc_pin: GPIO23
