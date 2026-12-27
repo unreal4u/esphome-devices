@@ -60,4 +60,4 @@ sensor:
   # Exposes the uptime in seconds to HA
   - platform: uptime
     name: "Uptime"
-    update_interval: 3s
+    update_interval: 60s

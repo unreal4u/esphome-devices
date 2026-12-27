@@ -433,7 +433,7 @@ sensor:
   - platform: template
     name: "Fan timer"
     unit_of_measurement: seconds
-    update_interval: 1s
+    update_interval: 10s
     device_class: duration
     lambda: |-
       return id(timer_fan_operation);
@@ -543,7 +543,7 @@ sensor:
     id: mq9_index
     icon: mdi:gauge
     accuracy_decimals: 2
-    update_interval: 2s
+    update_interval: 10s
     lambda: |-
       if (isnan(id(mq9_baseline)) || isnan(id(mq9_raw).state) || id(mq9_baseline) < 0.05f) {
         return NAN;
