@@ -76,6 +76,9 @@ esp32:
       CONFIG_BT_BLE_DYNAMIC_ENV_MEMORY: "y"
       CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC: "y"
       CONFIG_MBEDTLS_SSL_PROTO_TLS1_3: "y"
+      # The W5500 only has 16KB of receive buffer. ESPHome's default 16KB window can overflow it and stall the audio.
+      CONFIG_LWIP_TCP_WND_DEFAULT: "8640"
+      CONFIG_LWIP_TCP_SACK_OUT: "y"
 
 logger:
   level: DEBUG
