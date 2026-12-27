@@ -86,6 +86,13 @@ globals:
     restore_value: no
     initial_value: '0'
 
+  # Number of the light effect to show: 1 = easy, 2 = difficult, 3 = percentage.
+  # Follows the order of the effects in led_matrix_light, and of the first three menu pages
+  - id: clock_effect
+    type: uint32_t
+    restore_value: yes
+    initial_value: '1'
+
   # We have the possibility of disabling the matrix clock entirely. Exposed to HA
   - id: clock_enabled_flag
     type: bool
@@ -294,7 +301,7 @@ switch:
       - lambda: |-
           id(clock_enabled_flag) = true;
           if (id(movement_detected) == true) {
-            id(led_matrix_light).turn_on().set_brightness(1.0).set_effect("Easy Binary clock").perform();
+            id(show_clock).execute();
           }
       - number.to_min:
           id: frontend_clock_timer_disable
@@ -330,8 +337,7 @@ binary_sensor:
           if (id(clock_enabled_flag) == true) {
             if (x) {
               id(movement_detected) = true;
-              // TODO Resume with the effect we ended the last time
-              id(led_matrix_light).turn_on().set_brightness(1.0).set_effect("Easy Binary clock").perform();
+              id(show_clock).execute();
             } else {
               id(movement_detected) = false;
               id(led_matrix_light).turn_off().perform();
@@ -349,27 +355,10 @@ binary_sensor:
     on_press:
       then:
         - lambda: |-
-            if (id(menu_selected_page) == 1) {
+            if (id(menu_selected_page) >= 1 && id(menu_selected_page) <= 3) {
+              id(clock_effect) = id(menu_selected_page);
               id(frontend_clock_enabled).turn_on();
-              id(led_matrix_light).
-                turn_on().
-                set_brightness(1.0).
-                set_effect("Easy Binary clock").
-                perform();
-            } else if (id(menu_selected_page) == 2) {
-              id(frontend_clock_enabled).turn_on();
-              id(led_matrix_light).
-                turn_on().
-                set_brightness(1.0).
-                set_effect("Difficult Binary clock").
-                perform();
-            } else if (id(menu_selected_page) == 3) {
-              id(frontend_clock_enabled).turn_on();
-              id(led_matrix_light).
-                turn_on().
-                set_brightness(1.0).
-                set_effect("Time percentage").
-                perform();
+              id(show_clock).execute();
             } else if (id(menu_selected_page) == 4) {
               id(menu_selected_page) = 41;
             } else if (id(menu_selected_page) == 41) {
@@ -407,6 +396,11 @@ light:
           name: "Easy Binary clock"
           update_interval: 100ms
           lambda: |-
+            // Also remembers an effect that was picked in HA
+            if (initial_run) {
+              id(clock_effect) = 1;
+            }
+
             auto time = id(local_time).now();
             if (!time.is_valid()) {
               return;
@@ -460,6 +454,10 @@ light:
           name: "Difficult Binary clock"
           update_interval: 100ms
           lambda: |-
+            if (initial_run) {
+              id(clock_effect) = 2;
+            }
+
             const auto time = id(local_time).now();
             if (!time.is_valid()) {
               return;
@@ -488,6 +486,10 @@ light:
           name: "Time percentage"
           update_interval: 100ms
           lambda: |-
+            if (initial_run) {
+              id(clock_effect) = 3;
+            }
+
             const auto time = id(local_time).now();
             if (!time.is_valid()) {
               return;
@@ -637,6 +639,11 @@ lvgl:
             text: ""
 
 script:
+  - id: show_clock
+    then:
+      - lambda: |-
+          id(led_matrix_light).turn_on().set_brightness(1.0).set_effect(id(clock_effect)).perform();
+
   # The single owner of what the OLED shows. The four call sites that each used
   # to carry their own copy of the page-selection if/else now just call this.
   - id: refresh_oled
