@@ -505,10 +505,12 @@ light:
                 it[first_led + i] = color;
               }
 
-              // The LED that is still filling up gets brighter with every unit
+              // The LED that is still filling up gets brighter with every unit. It
+              // starts at 100 because gamma correction rounds green away below that,
+              // which turns warm white into red.
               const int remainder = value % units_per_led;
               if (remainder > 0) {
-                it[first_led + full_leds] = color - (150 - 150 * remainder / units_per_led);
+                it[first_led + full_leds] = color * (100 + 155 * remainder / units_per_led);
               }
             };
 
