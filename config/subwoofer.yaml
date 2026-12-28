@@ -112,10 +112,10 @@ external_components:
       path: components
     components: [ethernet]
 
-# Keeps the subwoofer 25% below the ceiling speakers when the whole group has the same volume.
+# Keeps the subwoofer 20% below the ceiling speakers when the whole group has the same volume.
 media_player:
   - id: !extend external_media_player
-    volume_max: 75%
+    volume_max: 80%
 
 # Internal (non-PSRAM) heap headroom — not covered by monitoring.yaml's "Free PSRAM"
 # sensor. The w5500 driver's rx buffers must come from internal DMA-capable heap,
