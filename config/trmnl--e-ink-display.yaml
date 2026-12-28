@@ -671,7 +671,7 @@ script:
           }
           if (!isnan(id(vacuum_runs_without_cleaning).state) &&
               id(vacuum_runs_without_cleaning).state > 1) {
-            actionable[actionable_count++] = "\U000F070D Clean: up";
+            actionable[actionable_count++] = "\U000F070D Vacuum clean: up";
           }
           if (id(downstairs_vacuum_maintenance).state == "Full clean") {
             actionable[actionable_count++] = "\U000F070D Full clean: down";
@@ -688,7 +688,7 @@ script:
             informational[informational_count++] = printing;
           }
           // The machine is named by its icon alone: spelling it out as well
-          // overflows the 289px row into an ellipsis.
+          // overflows the 297px row into an ellipsis.
           if (strcasecmp(id(washing_machine_state).state.c_str(), "Finished") == 0) {
             actionable[actionable_count++] = "\U000F072A Wash: Done";
           } else {
@@ -1837,112 +1837,112 @@ lvgl:
             widgets:
               - label:
                   id: notification_1
-                  x: 4
-                  y: 4
-                  width: 296
+                  x: 0
+                  y: 0
+                  width: 304
                   height: 39
                   hidden: true
                   pad_left: 5
                   pad_right: 2
-                  pad_top: 5
+                  pad_top: 2
                   text_font: font_notification
                   text_color: paper_black
                   long_mode: DOT
                   text: ""
               - label:
                   id: notification_2
-                  x: 4
-                  y: 43
-                  width: 296
+                  x: 0
+                  y: 39
+                  width: 304
                   height: 39
                   hidden: true
                   pad_left: 5
                   pad_right: 2
-                  pad_top: 5
+                  pad_top: 2
                   text_font: font_notification
                   text_color: paper_black
                   long_mode: DOT
                   text: ""
               - label:
                   id: notification_3
-                  x: 4
-                  y: 82
-                  width: 296
+                  x: 0
+                  y: 78
+                  width: 304
                   height: 39
                   hidden: true
                   pad_left: 5
                   pad_right: 2
-                  pad_top: 5
+                  pad_top: 2
                   text_font: font_notification
                   text_color: paper_black
                   long_mode: DOT
                   text: ""
               - label:
                   id: notification_4
-                  x: 4
-                  y: 121
-                  width: 296
+                  x: 0
+                  y: 117
+                  width: 304
                   height: 39
                   hidden: true
                   pad_left: 5
                   pad_right: 2
-                  pad_top: 5
+                  pad_top: 2
                   text_font: font_notification
                   text_color: paper_black
                   long_mode: DOT
                   text: ""
               - label:
                   id: notification_5
-                  x: 4
-                  y: 160
-                  width: 296
+                  x: 0
+                  y: 156
+                  width: 304
                   height: 39
                   hidden: true
                   pad_left: 5
                   pad_right: 2
-                  pad_top: 5
+                  pad_top: 2
                   text_font: font_notification
                   text_color: paper_black
                   long_mode: DOT
                   text: ""
               - label:
                   id: notification_6
-                  x: 4
-                  y: 199
-                  width: 296
+                  x: 0
+                  y: 195
+                  width: 304
                   height: 39
                   hidden: true
                   pad_left: 5
                   pad_right: 2
-                  pad_top: 5
+                  pad_top: 2
                   text_font: font_notification
                   text_color: paper_black
                   long_mode: DOT
                   text: ""
               - label:
                   id: notification_7
-                  x: 4
-                  y: 238
-                  width: 296
+                  x: 0
+                  y: 234
+                  width: 304
                   height: 39
                   hidden: true
                   pad_left: 5
                   pad_right: 2
-                  pad_top: 5
+                  pad_top: 2
                   text_font: font_notification
                   text_color: paper_black
                   long_mode: DOT
                   text: ""
               - label:
                   id: notification_8
-                  x: 4
-                  y: 277
-                  width: 296
+                  x: 0
+                  y: 273
+                  width: 304
                   height: 39
                   hidden: true
                   pad_left: 5
                   pad_right: 2
-                  pad_top: 5
+                  pad_top: 2
                   text_font: font_notification
                   text_color: paper_black
                   long_mode: DOT
@@ -1960,8 +1960,9 @@ lvgl:
                   border_width: 0
                   radius: 0
                   pad_all: 0
-              # Always-on strip: tariff, then lights, then CV. Three equal
-              # 104px slots, so each icon gets the full width of the strip.
+              # Always-on strip: tariff, then lights, then CV. The lights slot is
+              # taller because its value uses a larger font: this way all three
+              # values keep the same distance to the line below them.
               # Starts at 306 where the rule above ends, so the inverted tariff
               # block butts straight onto it with no white sliver between.
               - obj:
@@ -1969,7 +1970,7 @@ lvgl:
                   x: 306
                   y: 4
                   width: 90
-                  height: 104
+                  height: 100
                   bg_opa: TRANSP
                   border_width: 0
                   radius: 0
@@ -1993,7 +1994,7 @@ lvgl:
                         x: 0
                         y: 66
                         width: 100%
-                        height: 36
+                        height: 34
                         text_align: CENTER
                         long_mode: CLIP
                         bg_opa: TRANSP
@@ -2003,9 +2004,9 @@ lvgl:
               - obj:
                   id: perm_lights
                   x: 306
-                  y: 108
+                  y: 106
                   width: 90
-                  height: 104
+                  height: 110
                   bg_opa: TRANSP
                   border_width: 0
                   radius: 0
@@ -2039,7 +2040,7 @@ lvgl:
               # them flush.
               - obj:
                   x: 304
-                  y: 106
+                  y: 104
                   width: 100
                   height: 2
                   bg_color: paper_black
@@ -2052,7 +2053,7 @@ lvgl:
               - obj:
                   id: perm_cv_rule
                   x: 304
-                  y: 210
+                  y: 216
                   width: 100
                   height: 2
                   hidden: true
@@ -2065,9 +2066,9 @@ lvgl:
               - obj:
                   id: perm_cv
                   x: 306
-                  y: 212
+                  y: 218
                   width: 90
-                  height: 104
+                  height: 100
                   hidden: true
                   bg_opa: TRANSP
                   border_width: 0
