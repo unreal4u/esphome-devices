@@ -9,8 +9,8 @@
 # ============================================================
 
 substitutions:
-  name: office-player
-  friendly_name: Office Player
+  name: subwoofer
+  friendly_name: Subwoofer
   device_friendly_name: ${friendly_name}
   task_stack_in_psram: "true"
   # No physical LED on this board (Rev G2), but sendspin.yaml hard-requires the `light:`
