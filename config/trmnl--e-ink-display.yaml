@@ -171,6 +171,15 @@ text_sensor:
         - script.execute: request_dashboard_update
 
   - platform: homeassistant
+    entity_id: input_select.downstairs_vacuum_maintenance
+    name: "Downstairs vacuum maintenance"
+    id: downstairs_vacuum_maintenance
+    filters: *only_on_change
+    on_value:
+      then:
+        - script.execute: request_dashboard_update
+
+  - platform: homeassistant
     entity_id: sensor.k1c_ef19_current_print_state
     name: "Printer state"
     id: printer_state
@@ -662,7 +671,12 @@ script:
           }
           if (!isnan(id(vacuum_runs_without_cleaning).state) &&
               id(vacuum_runs_without_cleaning).state > 1) {
-            actionable[actionable_count++] = "\U000F070D Clean vacuum";
+            actionable[actionable_count++] = "\U000F070D Clean: up";
+          }
+          if (id(downstairs_vacuum_maintenance).state == "Full clean") {
+            actionable[actionable_count++] = "\U000F070D Full clean: down";
+          } else if (id(downstairs_vacuum_maintenance).state == "Refill") {
+            actionable[actionable_count++] = "\U000F070D Refill: down";
           }
           if (id(printer_done)) {
             actionable[actionable_count++] = "\U000F0E5B 3D printer: done";
