@@ -34,7 +34,7 @@ output:
 
   - platform: ledc
     id: button_leds_output
-    pin: GPIO32
+    pin: GPIO17
     frequency: 1000 Hz
 
 light:
@@ -53,7 +53,7 @@ binary_sensor:
   - platform: gpio
     name: "Light button"
     pin:
-      number: GPIO14
+      number: GPIO32
       mode: INPUT_PULLUP
       inverted: true
     # The long button cables pick up interference that must not count as a press
