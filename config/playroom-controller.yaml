@@ -21,7 +21,7 @@ logger:
 
 api:
   encryption:
-    key: !secret apikey_playroom_controller
+    key: !secret playroom_controller__apikey
 
 ota:
   - platform: esphome
