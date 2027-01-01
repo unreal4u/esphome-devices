@@ -50,6 +50,18 @@ light:
     output: button_leds_output
     restore_mode: RESTORE_DEFAULT_ON
 
+sensor:
+  - platform: dht
+    pin: GPIO14
+    model: AM2302
+    temperature:
+      name: "Temperature"
+      accuracy_decimals: 1
+    humidity:
+      name: "Humidity"
+      accuracy_decimals: 1
+    update_interval: 60s
+
 globals:
   - id: normal_button_brightness
     type: float
@@ -118,6 +130,8 @@ binary_sensor:
     # The long button cables pick up interference that must not count as a press
     filters: &ignore_interference
       - delayed_on: 50ms
+      # Home Assistant misses a press that is shorter than the API batch time
+      - delayed_off: 200ms
     # Runs on the device so the button keeps working without Home Assistant
     on_press:
       - light.toggle: lamp
