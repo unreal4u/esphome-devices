@@ -315,10 +315,6 @@ sensor:
     filters:
       - delta: 0.0166
   - platform: homeassistant
-    entity_id: counter.count_times_cv_turned_on
-    id: cv_heating_starts
-    internal: true
-  - platform: homeassistant
     entity_id: sensor.k1c_ef19_progress
     name: "Printer progress"
     id: printer_progress
@@ -641,17 +637,6 @@ script:
             char cv_text[8];
             snprintf(cv_text, sizeof(cv_text), "%d:%02d", cv_minutes / 60, cv_minutes % 60);
             lv_label_set_text(id(perm_cv_status), cv_text);
-
-            int cv_starts = isnan(id(cv_heating_starts).state)
-              ? 0 : std::min(99, (int) id(cv_heating_starts).state);
-            char cv_starts_text[8] = "";
-            if (cv_starts > 0) {
-              snprintf(cv_starts_text, sizeof(cv_starts_text), "%dx", cv_starts);
-            }
-            lv_label_set_text(id(perm_cv_starts), cv_starts_text);
-            // The count only fits beside the icon when the icon moves over.
-            lv_obj_set_x(id(perm_cv_icon), cv_starts > 0 ? -14 : 0);
-
             lv_obj_remove_flag(id(perm_cv), LV_OBJ_FLAG_HIDDEN);
             lv_obj_remove_flag(id(perm_cv_rule), LV_OBJ_FLAG_HIDDEN);
           } else {
@@ -2101,17 +2086,6 @@ lvgl:
                         text_font: font_perm_icon
                         text_color: paper_black
                         text: "\U000F0AD7"
-                    - label:
-                        id: perm_cv_starts
-                        x: 54
-                        y: 4
-                        width: 36
-                        height: 26
-                        text_align: LEFT
-                        long_mode: CLIP
-                        text_font: font_tiny
-                        text_color: paper_black
-                        text: ""
                     - label:
                         id: perm_cv_status
                         x: 0
