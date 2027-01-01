@@ -50,16 +50,47 @@ light:
     output: button_leds_output
     restore_mode: RESTORE_DEFAULT_ON
 
+globals:
+  - id: normal_button_brightness
+    type: float
+    restore_value: true
+    initial_value: '0.8'
+
 script:
   - id: set_button_brightness
     then:
+      - lambda: |-
+          if (id(is_night_mode).state) {
+            id(normal_button_brightness) = 0.2f;
+          } else {
+            id(normal_button_brightness) = id(is_dark_mode).state ? 0.5f : 0.8f;
+          }
       - light.turn_on:
           id: button_leds
-          brightness: !lambda |-
-            if (id(is_night_mode).state) {
-              return 0.2f;
-            }
-            return id(is_dark_mode).state ? 0.5f : 0.8f;
+          brightness: !lambda return id(normal_button_brightness);
+
+  - id: animate_buttons
+    mode: restart
+    then:
+      - if:
+          condition:
+            light.is_on: button_leds
+          then:
+            - light.turn_on:
+                id: button_leds
+                brightness: 1%
+                transition_length: 150ms
+            - delay: 150ms
+            # Relative to the normal brightness, so the flash does not dazzle at night
+            - light.turn_on:
+                id: button_leds
+                brightness: !lambda return std::min(1.0f, id(normal_button_brightness) * 2);
+                transition_length: 200ms
+            - delay: 250ms
+            - light.turn_on:
+                id: button_leds
+                brightness: !lambda return id(normal_button_brightness);
+                transition_length: 800ms
 
 binary_sensor:
   - platform: homeassistant
@@ -90,6 +121,7 @@ binary_sensor:
     # Runs on the device so the button keeps working without Home Assistant
     on_press:
       - light.toggle: lamp
+      - script.execute: animate_buttons
 
   - platform: gpio
     name: "Film mode button"
@@ -98,3 +130,5 @@ binary_sensor:
       mode: INPUT_PULLUP
       inverted: true
     filters: *ignore_interference
+    on_press:
+      - script.execute: animate_buttons
