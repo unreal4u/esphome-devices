@@ -45,11 +45,39 @@ light:
     restore_mode: RESTORE_DEFAULT_OFF
 
   - platform: monochromatic
+    id: button_leds
     name: "Button LEDs"
     output: button_leds_output
     restore_mode: RESTORE_DEFAULT_ON
 
+script:
+  - id: set_button_brightness
+    then:
+      - light.turn_on:
+          id: button_leds
+          brightness: !lambda |-
+            if (id(is_night_mode).state) {
+              return 0.2f;
+            }
+            return id(is_dark_mode).state ? 0.5f : 0.8f;
+
 binary_sensor:
+  - platform: homeassistant
+    id: is_dark_mode
+    entity_id: input_boolean.dark_mode
+    internal: true
+    trigger_on_initial_state: true
+    on_state:
+      - script.execute: set_button_brightness
+
+  - platform: homeassistant
+    id: is_night_mode
+    entity_id: input_boolean.night_mode
+    internal: true
+    trigger_on_initial_state: true
+    on_state:
+      - script.execute: set_button_brightness
+
   - platform: gpio
     name: "Light button"
     pin:
